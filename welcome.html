@@ -128,10 +128,17 @@ body{
 /* ---------- phones ---------- */
 @media (max-width:640px){
   .zone-hero{flex:1 1 auto; align-items:center}
-  .hero{height:min(50dvh,94vw); width:auto; max-width:94vw}
+  .hero{height:min(45dvh,88vw); width:auto; max-width:94vw}
   .dateline{display:none}
   .since{display:none}
   .brand b{font-size:18px}
+  .msg{padding:10px 14px}
+  .msg .h{font-size:19px}
+  .msgrow{padding-top:9px}
+  .foot{padding-top:18px}
+  .composer input{height:52px}
+  .sendbtn{width:52px; height:52px}
+  .enterbtn{height:52px}
 }
 /* ---------- short screens (after phones, so compact sizes win on short phones) ---------- */
 @media (max-height:720px){
@@ -187,7 +194,7 @@ body{
 
       <footer class="foot rise" style="--d:.3s">
         <form class="composer" id="composer" autocomplete="off">
-          <input id="msginput" type="text" value="Let&rsquo;s go!" maxlength="60" placeholder="Type something nice&hellip;" aria-label="Your reply to Extremo">
+          <input id="msginput" type="text" maxlength="60" placeholder="Type something nice&hellip;" aria-label="Your reply to Extremo">
           <button class="sendbtn" id="sendbtn" type="submit" aria-label="Send">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"/></svg>
           </button>
@@ -226,8 +233,9 @@ body{
   var ms=[].slice.call(document.querySelectorAll('#live .m'));
   function bubbles(instant){
     ms.forEach(function(m){ m.classList.remove('on'); });
-    if(instant || reduce){ ms.forEach(function(m){ m.classList.add('on'); }); return; }
+    if(instant || reduce){ ms.forEach(function(m){ m.classList.add('on'); }); prefill(); return; }
     var t=1200; ms.forEach(function(m){ q(function(){ m.classList.add('on'); }, t); t+=1600; });
+    q(prefill, t-1600+750); /* "Let's go!" appears only once Extremo has finished */
   }
 
   /* ---- video ---- */
@@ -253,7 +261,11 @@ body{
       input=document.getElementById('msginput'),
       sendBtn=document.getElementById('sendbtn'),
       enterBtn=document.getElementById('enterbtn'),
-      sent=false;
+      sent=false, inputDirty=false;
+  input.addEventListener('input',function(){ inputDirty=true; });
+  function prefill(){
+    if(!inputDirty && !input.value) input.value='Let\u2019s go!';
+  }
   function addRow(inner){
     var m=document.createElement('div'); m.className='m';
     var inn=document.createElement('div'); inn.className='in'; inn.innerHTML=inner;
