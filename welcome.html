@@ -47,6 +47,8 @@ body{
   -webkit-mask-image:radial-gradient(circle, #000 80%, transparent 99%);
           mask-image:radial-gradient(circle, #000 80%, transparent 99%);
 }
+.hero video{opacity:0; transition:opacity .35s ease}
+.hero.von video{opacity:1}
 .hero.nov video{display:none}
 /* ---------- chat ---------- */
 .chat{position:relative}
@@ -76,7 +78,7 @@ body{
 .msg.typing i:nth-child(3){animation-delay:.3s}
 @keyframes dot{0%,100%{opacity:.35; transform:translateY(0)} 50%{opacity:1; transform:translateY(-3px)}}
 /* ---------- composer (chat input) ---------- */
-.foot{padding-top:clamp(10px,1.6vmin,16px); position:relative}
+.foot{padding-top:clamp(10px,1.6vmin,16px); padding-bottom:10px; position:relative}
 .composer{display:flex; gap:10px; align-items:center; transition:opacity .45s ease,transform .45s ease}
 .composer.gone{opacity:0; transform:translateY(8px); pointer-events:none}
 .composer input{
@@ -85,6 +87,7 @@ body{
   font-family:'Inter',sans-serif; font-weight:500; font-size:16px; color:var(--ink); outline:none;
 }
 .composer input:focus{border-color:rgba(210,9,68,.45); background:#FFFBF2}
+.composer input[readonly]{cursor:default}
 .composer input:disabled{opacity:.55}
 .sendbtn{
   flex:0 0 auto; width:56px; height:56px; border-radius:50%; border:none; background:var(--red);
@@ -140,7 +143,7 @@ body{
   .msg{padding:10px 14px}
   .msg .h{font-size:19px}
   .msgrow{padding-top:9px}
-  .foot{padding-top:18px}
+  .foot{padding-top:18px; padding-bottom:14px}
   .composer input{height:52px}
   .sendbtn{width:52px; height:52px}
   .enterbtn{height:52px}
@@ -199,7 +202,7 @@ body{
 
       <footer class="foot rise" style="--d:.3s">
         <form class="composer" id="composer" autocomplete="off">
-          <input id="msginput" type="text" maxlength="60" placeholder="Type something nice&hellip;" aria-label="Your reply to Extremo">
+          <input id="msginput" type="text" maxlength="60" placeholder="Type something nice&hellip;" aria-label="Your reply to Extremo" readonly>
           <button class="sendbtn" id="sendbtn" type="submit" aria-label="Send">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"/></svg>
           </button>
@@ -243,21 +246,37 @@ body{
     q(prefill, t-1600+750); /* "Let's go!" appears only once Extremo has finished */
   }
 
-  /* ---- video ---- */
-  var played=false;
+  /* ---- video: stays invisible until it is past the white first frame ---- */
+  var played=false, revealed=false;
+  function reveal(){ if(!revealed){ revealed=true; hero.classList.add('von'); } }
   function video(){
     v.muted=true;
-    if(reduce){ v.addEventListener('loadeddata',function(){ try{v.currentTime=1.2;}catch(e){} }); return; }
-    var go=function(){
-      if(document.hidden){ q(go,600); return; }
-      try{ v.currentTime=.12; }catch(e){}
-      var p=v.play(); played=true;
-      if(p&&p.catch) p.catch(function(){ hero.classList.add('nov'); });
-    };
-    q(go,500);
-    v.addEventListener('ended',function(){ if(!seen) q(go,1800); });
     v.addEventListener('error',function(){ hero.classList.add('nov'); });
-    q(function(){ if(!played||v.paused||v.readyState<2) hero.classList.add('nov'); },2400);
+    if(reduce){
+      v.addEventListener('loadedmetadata',function(){ try{ v.currentTime=1.2; }catch(e){} });
+      v.addEventListener('seeked',reveal);
+      return;
+    }
+    function startPlay(){
+      if(played) return; played=true;
+      var p=v.play();
+      if(p&&p.catch) p.catch(function(){ hero.classList.add('nov'); });
+    }
+    function begin(){
+      if(document.hidden){ q(begin,600); return; }
+      var seekDone=false;
+      v.addEventListener('seeked',function(){ seekDone=true; reveal(); startPlay(); });
+      v.addEventListener('playing',reveal);
+      v.addEventListener('timeupdate',function(){ if(v.currentTime>0.05) reveal(); });
+      try{ v.currentTime=.12; }catch(e){ startPlay(); }
+      q(function(){ if(!seekDone) startPlay(); },800);
+    }
+    q(begin,450);
+    v.addEventListener('ended',function(){ if(!seen){ played=false; q(startPlay,1800); } });
+    q(function(){
+      if(revealed) return;
+      if(v.currentTime>0.05 || !v.paused) reveal(); else hero.classList.add('nov');
+    },2600);
   }
 
   /* ---- composer: the reply continues the chat ---- */
@@ -266,10 +285,9 @@ body{
       input=document.getElementById('msginput'),
       sendBtn=document.getElementById('sendbtn'),
       enterBtn=document.getElementById('enterbtn'),
-      sent=false, inputDirty=false;
-  input.addEventListener('input',function(){ inputDirty=true; });
+      sent=false;
   function prefill(){
-    if(!inputDirty && !input.value) input.value='Let\u2019s go!';
+    if(!input.value) input.value='Let\u2019s go!';
   }
   function addRow(inner){
     var m=document.createElement('div'); m.className='m';
