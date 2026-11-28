@@ -39,7 +39,7 @@ body{
 .zones{flex:1; display:flex; flex-direction:column; min-height:0; width:100%}
 .zone-hero{display:flex; justify-content:center; align-items:flex-start; min-height:0}
 .ghostmark{display:none}
-.desk-head,.desk-foot{display:none}
+.desk-welcome,.desk-foot{display:none}
 .zone-main{display:flex; flex-direction:column; justify-content:flex-end; gap:clamp(12px,2vmin,20px)}
 /* ---------- hero ---------- */
 .hero{position:relative; aspect-ratio:1/1; height:min(44dvh,88vw); max-height:100%}
@@ -115,10 +115,19 @@ body{
   .stage::after{content:''; position:absolute; inset:12px; border:2px solid rgba(23,18,8,.85); pointer-events:none}
   .zones{display:grid; grid-template-columns:minmax(420px,540px) 1fr; align-items:center; gap:clamp(28px,4vw,64px)}
   .topbar{border-bottom:3px solid #171208; padding-bottom:16px}
-  .desk-head{display:block}
-  .desk-head .kick{font-size:11px; letter-spacing:.3em; text-transform:uppercase; color:var(--muted); font-weight:600}
-  .desk-head .big{font-family:'Oswald',sans-serif; font-weight:600; font-size:clamp(36px,3.6vw,54px); line-height:1.04; text-transform:uppercase; letter-spacing:.01em; margin:9px 0 0; color:var(--ink)}
-  .desk-head .big b{color:var(--red); font-weight:600}
+  .desk-welcome{display:block}
+  .desk-welcome .kick{font-size:11px; letter-spacing:.3em; text-transform:uppercase; color:var(--muted); font-weight:600}
+  .desk-welcome .big{font-family:'Oswald',sans-serif; font-weight:600; font-size:clamp(38px,3.8vw,56px); line-height:1.04; text-transform:uppercase; letter-spacing:.01em; margin:10px 0 0; color:var(--ink)}
+  .desk-welcome .big b{color:var(--red); font-weight:600}
+  .dw-msg{font-size:17px; line-height:1.6; color:var(--ink-soft); max-width:42ch; margin:18px 0 0}
+  .dw-rule{width:56px; height:4px; border-radius:2px; background:var(--red); margin:26px 0 22px}
+  .dw-btn{
+    display:inline-flex; align-items:center; gap:11px; background:var(--red); color:#fff; border:none;
+    border-radius:999px; height:58px; padding:0 36px; cursor:pointer;
+    font-family:'Oswald',sans-serif; font-weight:500; font-size:16px; letter-spacing:.22em; text-transform:uppercase;
+  }
+  .dw-btn:hover{background:#B00738}
+  .chat,.foot{display:none}
   .desk-foot{
     display:flex; justify-content:space-between; gap:16px; margin-top:22px;
     background:var(--red); color:#fff; border-top:3px solid #171208; border-bottom:3px solid #171208;
@@ -149,10 +158,11 @@ body{
 @media (min-width:900px) and (max-height:760px){
   .stage{padding-top:16px; padding-bottom:16px}
   .topbar{padding-bottom:10px}
-  .desk-head .big{font-size:34px}
+  .desk-welcome .big{font-size:36px}
+  .dw-msg{margin-top:12px}
+  .dw-rule{margin:18px 0 16px}
   .zone-main{gap:13px}
   .desk-foot{margin-top:12px; padding:8px 20px}
-  .foot{padding-top:8px}
 }
 /* ---------- tablets / small laptops ---------- */
 @media (min-width:641px) and (max-width:899px){
@@ -222,9 +232,14 @@ body{
     </div>
 
     <div class="zone-main">
-      <div class="desk-head" aria-hidden="true">
-        <span class="kick">Welcome to</span>
+      <div class="desk-welcome">
+        <span class="kick">Welcome to Extreme Classes</span>
         <h2 class="big">Where <b>toppers</b> are made</h2>
+        <p class="dw-msg">I&rsquo;m Extremo, your study buddy. Your chapters, tests and progress are all inside the app, in one place.</p>
+        <div class="dw-rule" aria-hidden="true"></div>
+        <button class="dw-btn" id="deskgo" type="button">Continue
+          <svg width="20" height="12" viewBox="0 0 20 12" fill="none" aria-hidden="true"><path d="M1 6h17M13 1.5 18.5 6 13 10.5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
       </div>
       <section class="chat" aria-label="Welcome message from Extremo">
         <div class="ghost" aria-hidden="true" id="ghost"></div>
@@ -366,6 +381,11 @@ body{
     }, reduce?320:2150);
   });
   enterBtn.addEventListener('click',function(){
+    location.href='https://extreme-classes-app.vercel.app/';
+  });
+  var deskBtn=document.getElementById('deskgo');
+  if(deskBtn) deskBtn.addEventListener('click',function(){
+    try{ localStorage.setItem('extreme.welcomeSeen','1'); }catch(e){}
     location.href='https://extreme-classes-app.vercel.app/';
   });
 
