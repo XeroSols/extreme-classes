@@ -39,6 +39,7 @@ body{
 .zones{flex:1; display:flex; flex-direction:column; min-height:0; width:100%}
 .zone-hero{display:flex; justify-content:center; align-items:flex-start; min-height:0}
 .ghostmark{display:none}
+.desk-head,.desk-foot{display:none}
 .zone-main{display:flex; flex-direction:column; justify-content:flex-end; gap:clamp(12px,2vmin,20px)}
 /* ---------- hero ---------- */
 .hero{position:relative; aspect-ratio:1/1; height:min(44dvh,88vw); max-height:100%}
@@ -108,17 +109,24 @@ body{
 @media (min-width:900px){
   body{background:radial-gradient(90% 85% at 68% 42%, var(--field-centre) 0%, var(--field) 58%, #F1E0C2 100%)}
   .stage::after{content:''; position:absolute; inset:13px; border:1px solid var(--line); pointer-events:none}
-  .zones{display:grid; grid-template-columns:minmax(400px,520px) 1fr; align-items:center; gap:clamp(28px,4vw,64px)}
+  .zones{display:grid; grid-template-columns:minmax(420px,540px) 1fr; align-items:center; gap:clamp(28px,4vw,64px)}
+  .topbar{border-bottom:1px solid var(--line); padding-bottom:16px}
+  .desk-head{display:block}
+  .desk-head .kick{font-size:11px; letter-spacing:.3em; text-transform:uppercase; color:var(--muted); font-weight:600}
+  .desk-head .big{font-family:'Oswald',sans-serif; font-weight:600; font-size:clamp(36px,3.6vw,54px); line-height:1.04; text-transform:uppercase; letter-spacing:.01em; margin:9px 0 0; color:var(--ink)}
+  .desk-head .big b{color:var(--red); font-weight:600}
+  .desk-foot{display:flex; justify-content:space-between; gap:16px; border-top:1px solid var(--line); padding-top:14px; margin-top:20px; font-size:10.5px; letter-spacing:.26em; text-transform:uppercase; color:var(--muted); font-weight:600}
   .zone-main{grid-column:1; grid-row:1; justify-content:center; gap:22px; border-right:1px solid var(--line); padding-right:clamp(24px,3vw,48px)}
   .zone-hero{
     grid-column:2; grid-row:1;
     position:relative; z-index:0; justify-self:center; align-items:center;
-    width:min(37vw,470px); aspect-ratio:40/47; max-height:78dvh;
-    background:#F7E8D2; border:1px solid var(--line); border-radius:999px 999px 20px 20px;
+    width:min(38vw,490px); aspect-ratio:40/47; max-height:78dvh;
+    background:linear-gradient(var(--red),var(--red)) 50% 94% / 68% 3px no-repeat, #F7E8D2;
+    border:1px solid var(--line); border-radius:999px 999px 20px 20px;
   }
   .ghostmark{
     display:block; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
-    width:135%; opacity:.055; filter:grayscale(100%); pointer-events:none; z-index:-1;
+    width:118%; opacity:.045; filter:grayscale(100%); pointer-events:none; z-index:-1;
   }
   .hero{height:82%}
   .foot::before{content:''; display:block; width:56px; height:4px; border-radius:2px; background:var(--red); margin-bottom:18px}
@@ -149,7 +157,7 @@ body{
   .enterbtn{height:52px}
 }
 /* ---------- short screens (after phones, so compact sizes win on short phones) ---------- */
-@media (max-height:720px){
+@media (max-height:720px) and (max-width:899px){
   .stage{padding-top:10px; padding-bottom:4px}
   .hero{height:min(32dvh,80vw)}
   .zone-main{gap:8px}
@@ -195,6 +203,10 @@ body{
     </div>
 
     <div class="zone-main">
+      <div class="desk-head" aria-hidden="true">
+        <span class="kick">Welcome to</span>
+        <h2 class="big">Where <b>toppers</b> are made</h2>
+      </div>
       <section class="chat" aria-label="Welcome message from Extremo">
         <div class="ghost" aria-hidden="true" id="ghost"></div>
         <div class="live" role="log" aria-label="Welcome message from Extremo" id="live"></div>
@@ -213,6 +225,12 @@ body{
         <p class="since">Since 2005 · Bareilly</p>
       </footer>
     </div>
+  </div>
+
+  <div class="desk-foot" aria-hidden="true">
+    <span>Shri Sai Extreme Classes</span>
+    <span>Classes 5 to 12 · JEE · NEET</span>
+    <span>Bareilly</span>
   </div>
 </main>
 
