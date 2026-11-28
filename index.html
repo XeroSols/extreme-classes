@@ -475,8 +475,8 @@
          as one moving ribbon strip with red stars between them →
          the download button centred beneath the ribbon, closing the
          section. One spacing scale (40px) between blocks; one tilt
-         family (phones ±5°, stamp -6°, board -3°, ribbon -1°). Flat
-         black, no glow, no cards. */
+         family (phones ±5°, stamp -6°, board -3°) — the ribbon runs
+         perfectly level. Flat black, no glow, no cards. */
       .band-app{
         background:#0B0E0D; color:#EFF3EF;
         border-top:3px solid var(--ink); border-bottom:3px solid var(--ink);
@@ -578,15 +578,14 @@
          moving strip, the way the old photo strip used to slide.
          Large Oswald caps titles in ivory, Option B's red stars
          (✳) between the points — no arrows, no numbers, no icons,
-         no boxes, no descriptions. The strip breaks out past both
-         edges of the wrap and keeps the band's -1deg tape tilt, so
-         the tilt never opens a gap. It drifts on its own and
+         no boxes, no descriptions. The strip runs perfectly level
+         and breaks out to both edges of the viewport, full-bleed.
+         It drifts on its own and
          reverses with the scroll direction (JS below); the loop
          is one repeated sequence, seamless in both directions. */
       .app-ribbon{
         margin-top:40px; padding:10px 0; overflow:hidden;
-        width:102vw; margin-left:calc(50% - 51vw);
-        transform:rotate(-1deg);
+        width:100vw; margin-left:calc(50% - 50vw);
       }
       .ribbon-track{ display:flex; width:max-content; will-change:transform; }
       .ribbon-group{
@@ -909,7 +908,7 @@
         .meet-board .mb-big{ font-size:19px; }
         .extremo-owl{ width:160px; }
         /* The ribbon stays a single moving line on phone too —
-           same strip, same tilt, one step smaller. */
+           same strip, still level, one step smaller. */
         .app-ribbon{ margin-top:28px; padding:6px 0; }
         .ribbon-group{ font-size:20px; }
         .app-cta{ margin-top:28px; }
