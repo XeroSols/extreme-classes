@@ -254,6 +254,9 @@
         background:var(--red); color:#FFFFFF;
         background-image:radial-gradient(circle, rgba(255,255,255,.16) 1px, transparent 1.3px);
         background-size:14px 14px;
+        /* Matches the hero's 3px black rule above the strip, so the
+           red band is framed top and bottom like a poster band. */
+        border-bottom:3px solid var(--ink);
       }
       .strip-grid{ display:grid; grid-template-columns:1fr 1fr; }
       @media (min-width:900px){ .strip-grid{ grid-template-columns:repeat(4,1fr); } }
